@@ -14,6 +14,7 @@ import { H3 } from "./typography";
 import UserBtn from "./profile-btn";
 import NotificationsBtn from "./notifications-btn";
 import { useAppSelector } from "@/lib/store/hooks";
+import { ThemeToggle } from "./theme-toggle";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -78,10 +79,18 @@ export default Navbar;
 const ActionButtons = () => {
   const pathname = usePathname();
   const { products } = useAppSelector((store) => store.cart);
+  const { userId } = useAppSelector((store) => store.auth);
   const items = products?.length;
+
+  const handleAuthRequired = (e: React.MouseEvent) => {
+    if (!userId || userId === -1) {
+      e.preventDefault();
+      window.location.href = '/auth/login';
+    }
+  };
   
   return (
-    <div className="flex items-center gap-4 lg:gap-6 h-full">
+    <div className="flex items-center gap-3 lg:gap-6 h-full">
       {/* Home - Hidden on mobile */}
       <div className="group hidden lg:block h-full">
         <Link href="/" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
@@ -97,7 +106,7 @@ const ActionButtons = () => {
       
       {/* About */}
       <div className="group h-full">
-        <Link href="/about" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
+        <Link href="/about" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2 w-9 h-9 lg:w-auto lg:h-auto">
           <div className="flex items-center gap-2">
             <AboutIcon />
             <span className={`text-sm font-medium hidden lg:block transition-colors ${pathname === "/about" ? 'text-signature' : 'group-hover:text-signature'}`}>About</span>
@@ -110,7 +119,7 @@ const ActionButtons = () => {
       
       {/* Contact */}
       <div className="group h-full">
-        <Link href="/contact-us" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
+        <Link href="/contact-us" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2 w-9 h-9 lg:w-auto lg:h-auto">
           <div className="flex items-center gap-2">
             <ContactIcon />
             <span className={`text-sm font-medium hidden lg:block transition-colors ${pathname === "/contact-us" ? 'text-signature' : 'group-hover:text-signature'}`}>Contact</span>
@@ -136,7 +145,7 @@ const ActionButtons = () => {
       
       {/* Favorites - Hidden on mobile */}
       <div className="group hidden lg:block h-full">
-        <Link href="/favorites" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
+        <Link href="/favorites" onClick={handleAuthRequired} className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
           <div className="flex items-center gap-2">
             <Favorites />
             <span className={`text-sm font-medium hidden lg:block transition-colors ${pathname === "/favorites" ? 'text-signature' : 'group-hover:text-signature'}`}>Favorites</span>
@@ -149,7 +158,7 @@ const ActionButtons = () => {
       
       {/* Cart */}
       <div className="group h-full">
-        <Link href="/cart" className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
+        <Link href="/cart" onClick={handleAuthRequired} className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2 w-9 h-9 lg:w-auto lg:h-auto">
           <div className="flex items-center gap-2">
             <CartButton />
             <span className={`text-sm font-medium hidden lg:block transition-colors relative ${pathname === "/cart" ? 'text-signature' : 'group-hover:text-signature'}`}>
@@ -178,9 +187,19 @@ const ActionButtons = () => {
       </div> */}
       
       {/* User Profile */}
-      <div className="h-full flex items-center">
-        <UserBtn />
+      <div className="group h-full">
+        <div className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
+          <ThemeToggle />
+          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-transparent rounded-full" />
+        </div>
       </div>
+      <div className="group h-full">
+        <div className="flex flex-col items-center justify-center hover:text-signature transition-colors relative h-full pb-2">
+          <UserBtn />
+          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-transparent rounded-full" />
+        </div>
+      </div>
+     
     </div>
   );
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useAppSelector, useAppDispatch } from "@/lib/store/hooks";
 import { setToken, setUser, setUserId } from "@/lib/store/slices/authSlice";
 import { useUserInfo } from "@/hooks/useAuth";
@@ -19,7 +19,10 @@ const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
   const [checkedStorage, setCheckedStorage] = useState(false);
   const [hasRedirected, setHasRedirected] = useState(false); // prevent multiple redirects
 
-  const PUBLIC_ROUTES = ["/", "/about", "/contact-us", "/privacy-policy", "/terms-conditions"];
+  const PUBLIC_ROUTES = useMemo(() => [
+    "/", "/about", "/contact-us", "/privacy-policy", "/terms-conditions", 
+    "/categories", "/products", "/search"
+  ], []);
 
   // STEP 1: Check localStorage on mount
   useEffect(() => {
@@ -48,9 +51,7 @@ const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
 
     const isAuthenticated = !!token && !!userId;
     const isAuthRoute = pathname?.startsWith("/auth");
-    // List of public routes
-    const publicRoutes = ["/", "/about", "/contact-us", "/privacy-policy", "/terms-conditions"];
-    const isPublicRoute = publicRoutes.some((route) => pathname === route || pathname?.startsWith(route + "/"));
+    const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname === route || pathname?.startsWith(route + "/"));
 
     if (!isAuthenticated && !isAuthRoute && !isPublicRoute) {
       setHasRedirected(true);
@@ -61,7 +62,7 @@ const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
       setHasRedirected(true);
       router.replace("/");
     }
-  }, [checkedStorage, token, userId, pathname, router, hasRedirected]);
+  }, [checkedStorage, token, userId, pathname, router, hasRedirected, PUBLIC_ROUTES]);
 
   if (!checkedStorage) return null;
 

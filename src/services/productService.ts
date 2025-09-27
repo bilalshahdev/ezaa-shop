@@ -105,6 +105,12 @@ export const getProductPublic = (productId: number) =>
     api.get(`/productNo/${productId}`).then((res) => res.data)
   );
 
+// Get product detail for public (no userId) - new endpoint
+export const getProductDetailNo = (productId: number) =>
+  asyncHandler(() =>
+    api.get(`/productDetailNo/${productId}`).then((res) => res.data)
+  );
+
 // Get all categories (public)
 export const getCategoriesPublic = () =>
   asyncHandler(() => api.get("/getCategoryNo").then((res) => res.data));

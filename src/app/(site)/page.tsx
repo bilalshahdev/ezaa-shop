@@ -7,6 +7,8 @@ import Products from "@/components/products";
 import Subcategories from "@/components/subcategories";
 import SocialText from "@/components/social-text";
 import SocialFloat from "@/components/social-float";
+import SmallPopup from "@/components/small-popup";
+import LargePopup from "@/components/large-popup";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
 const HomePage = () => {
@@ -17,9 +19,11 @@ const HomePage = () => {
       <Categories />
       {!isMobile && <SocialText />}
       <Subcategories />
-      <Products />
+      <Products showViewAll={true} />
       <PopularProducts />
       {isMobile && <SocialFloat />}
+      <SmallPopup />
+      <LargePopup />
     </Container>
   );
 };

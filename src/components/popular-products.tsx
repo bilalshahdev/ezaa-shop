@@ -48,7 +48,7 @@ const PopularProducts = ({
   if (selectedSubCategoryId && !filteredProducts.length) {
     return (
       <div className="my-8">
-       {title && <H3 className="text-center mb-6">{title}</H3>}
+       {title && <H3 className="text-center text-foreground text-sm font-medium mb-6">{title}</H3>}
         {search && (
           <div className="mb-4 flex justify-center">
             <Input
@@ -66,7 +66,7 @@ const PopularProducts = ({
 
   return (
     <div className="my-8">
-      {title && <H3 className="text-center mb-6">{title}</H3>}
+      {title && <H3 className="text-left text-foreground text-sm font-medium mb-6">{title}</H3>}
 
       {search && (
         <div className="mb-4 flex justify-center">
@@ -101,7 +101,7 @@ const ProductsSkeleton = ({
 }) => {
   return (
     <div className="my-8">
-      {title && <H3 className="text-center mb-6">{title}</H3>}
+      {title && <H3 className="text-center text-foreground text-sm font-medium mb-6">{title}</H3>}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 px-4">
         {Array.from({ length: 12 }).map((_, index) => (
           <Skeleton key={index} className="h-40 rounded-xl" />

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { useProductDetailByIdAndUser } from "@/hooks/useProducts";
+import { useProduct } from "@/hooks/useProducts";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { addProduct } from "@/lib/store/slices/cartSlice";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
@@ -38,16 +38,14 @@ const ProductDetails = ({ id }: { id: number }) => {
     setTimeout(() => setCopiedField(""), 2000);
   };
 
-  const { data, isLoading, isError, error } = useProductDetailByIdAndUser(
+  const { data, isLoading, isError, error } = useProduct(
     id,
     userId || -1
   );
-  console.log(data, "data");
   const [quantity, setQuantity] = useState(1);
-  const product = data?.data?.productDetails;
-  const {averageReviews} = data?.data || {};
-
-  console.log(averageReviews, "averageReviews");
+  // Handle both authenticated and public API response structures
+  const product = data?.data?.productDetails || data?.data?.product;
+  const averageReviews = data?.data?.averageReviews || null;
 
   const dispatch = useAppDispatch();
 
@@ -58,15 +56,52 @@ const ProductDetails = ({ id }: { id: number }) => {
       </div>
     );
   if (isError || error) {
+    const errorMessage = error?.message || "Something went wrong";
+    const isProductNotFound = errorMessage.includes("Product Not Found");
+    const isRateLimited = errorMessage.includes("Too Many Attempts");
+    
     return (
       <div className="text-center py-20">
-        {error?.message || "Something went wrong"}
+        <h2 className="text-2xl font-bold mb-4">
+          {isProductNotFound ? "Product Not Found" : "Error Loading Product"}
+        </h2>
+        <p className="text-gray-600 mb-4">
+          {isProductNotFound 
+            ? "The product you're looking for doesn't exist or has been removed."
+            : isRateLimited 
+            ? "Too many requests. Please wait a moment and try again."
+            : errorMessage
+          }
+        </p>
+        {isRateLimited && (
+          <button 
+            onClick={() => window.location.reload()} 
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          >
+            Try Again
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="text-center py-20">
+        <h2 className="text-2xl font-bold mb-4">Product not found</h2>
+        <p className="text-gray-600">The product you&apos;re looking for doesn&apos;t exist or has been removed.</p>
       </div>
     );
   }
 
 
   const handleAddToCart = () => {
+    // Check if user is authenticated
+    if (!userId || userId === -1) {
+      window.location.href = '/auth/login';
+      return;
+    }
+
     if (!product?.id || !product.product_deatils[0]?.selling_price) return;
 
     dispatch(
@@ -86,6 +121,27 @@ const ProductDetails = ({ id }: { id: number }) => {
     setQuantity(1);
   };
 
+  const handlePayNow = () => {
+    // Check if user is authenticated
+    if (!userId || userId === -1) {
+      window.location.href = '/auth/login';
+      return;
+    }
+
+    handleAddToCart();
+    window.location.href = '/cart';
+  };
+
+  const handleCopyReferralLink = () => {
+    // Check if user is authenticated
+    if (!userId || userId === -1) {
+      window.location.href = '/auth/login';
+      return;
+    }
+
+    handleCopy(referralLink, "link");
+  };
+
   return (
     <PhotoProvider>
       <Container className="my-8">
@@ -93,18 +149,26 @@ const ProductDetails = ({ id }: { id: number }) => {
           {/* Left - Images */}
           <div>
             <Card className="p-4">
+              {product.product_image && product.product_image.length > 0 ? (
+                <ImageCarousel
+                  images={product.product_image}
+                  className="my-4"
+                  layout="single"
+                  size={500}
+                />
+              ) : (
+                <div className="flex items-center justify-center h-64 bg-gray-200 text-gray-500">
+                  <span>No images available</span>
+                </div>
+              )}
+            </Card>
+            {product.product_image && product.product_image.length > 0 && (
               <ImageCarousel
                 images={product.product_image}
                 className="my-4"
-                layout="single"
-                size={500}
+                layout="grid"
               />
-            </Card>
-            <ImageCarousel
-              images={product.product_image}
-              className="my-4"
-              layout="grid"
-            />
+            )}
           </div>
 
           {/* Right - Details */}
@@ -169,10 +233,7 @@ const ProductDetails = ({ id }: { id: number }) => {
               <Button
                 variant="default"
                 className="w-full sm:w-5/11"
-                onClick={() => {
-                  handleAddToCart();
-                  window.location.href = '/cart';
-                }}
+                onClick={handlePayNow}
               >
                 <RiShoppingBag3Fill size={16} className="mr-2" />
                 Pay Now
@@ -182,7 +243,7 @@ const ProductDetails = ({ id }: { id: number }) => {
               <Button
                 variant="default"
                 className="w-full"
-                onClick={() => handleCopy(referralLink, "link")}
+                onClick={handleCopyReferralLink}
               >
                 {copiedField === "link" ? "Copied!" : "Copy referral link"}
               </Button>

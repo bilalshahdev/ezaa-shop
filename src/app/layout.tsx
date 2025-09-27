@@ -21,16 +21,13 @@ export const metadata: Metadata = {
   description: "Ezaa Shop - Shop anything you need",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
 }>) {
-  const { locale } = await params;
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Facebook Meta Pixel Code */}
         <script dangerouslySetInnerHTML={{ __html: `!function(f,b,e,v,n,t,s)
@@ -70,7 +67,14 @@ fbq('track', 'PageView');` }} />
         </StoreProvider>
         {/* Facebook Pixel NoScript */}
         <noscript>
-          <img height="1" width="1" style={{ display: 'none' }} src="https://www.facebook.com/tr?id=1372559050525308&ev=PageView&noscript=1" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img 
+            height="1" 
+            width="1" 
+            style={{ display: 'none' }} 
+            src="https://www.facebook.com/tr?id=1372559050525308&ev=PageView&noscript=1" 
+            alt=""
+          />
         </noscript>
       </body>
     </html>

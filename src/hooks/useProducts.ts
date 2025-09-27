@@ -9,8 +9,11 @@ import {
   getSubCategories,
   getUserCartInfo,
   getProductPublic,
+  getProductDetailNo,
   getCategoriesPublic,
   getSubCategoriesByIdPublic,
+  getSubCategoriesPublic,
+  getProductsBySubCategoryPublic,
   getPopularProductsPublic
 } from "@/services/productService";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -26,8 +29,15 @@ export const useCategories = (userId?: number) =>
 export const useSubCategories = (categoryId: number, userId?: number) =>
   useQuery({
     queryKey: ["subcategories", categoryId, userId],
-    queryFn: userId ? () => getSubCategories(categoryId) : () => getSubCategoriesByIdPublic(categoryId),
-    enabled: !!categoryId,
+    queryFn: userId && userId !== -1 ? () => getSubCategories(categoryId) : () => getSubCategoriesByIdPublic(categoryId),
+    enabled: categoryId >= 0, // Allow 0 for "all subcategories"
+  });
+
+// Get all subcategories
+export const useAllSubCategories = (userId?: number) =>
+  useQuery({
+    queryKey: ["allSubcategories", userId],
+    queryFn: userId && userId !== -1 ? () => getSubCategories(0) : getSubCategoriesPublic,
   });
 
 // Get product detail by detail ID
@@ -96,7 +106,7 @@ export const useAddReview = () => {
   export const useProduct = (productId: number, userId?: number) =>
     useQuery({
       queryKey: ["product", productId, userId],
-      queryFn: userId && userId !== -1 ? () => getProduct(productId, userId) : () => getProductPublic(productId),
+      queryFn: userId && userId !== -1 ? () => getProduct(productId, userId) : () => getProductDetailNo(productId),
       enabled: !!productId,
     });
 
@@ -138,4 +148,12 @@ export const useProductPublic = (productId: number) =>
     queryKey: ["productPublic", productId],
     queryFn: () => getProductPublic(productId),
     enabled: !!productId,
+  });
+
+// Get products by subcategory
+export const useProductsBySubCategory = (subCategoryId: number, userId?: number) =>
+  useQuery({
+    queryKey: ["productsBySubCategory", subCategoryId, userId],
+    queryFn: userId && userId !== -1 ? () => getProduct(subCategoryId, userId) : () => getProductsBySubCategoryPublic(subCategoryId),
+    enabled: !!subCategoryId,
   });

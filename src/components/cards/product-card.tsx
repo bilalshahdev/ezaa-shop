@@ -56,23 +56,19 @@ export const ProductCard = ({ product }: { product: Product }) => {
   };
 
   const handleProductClick = (e: React.MouseEvent) => {
-    if (!token || !userId) {
-      e.preventDefault();
-      let loginUrl = "/auth/login";
-      if (pendingReferralCode) loginUrl += `?referralCode=${pendingReferralCode}`;
-      router.push(loginUrl);
-      return;
-    }
+    // Allow product detail access without authentication
+    // Only redirect to login for cart actions, not for viewing products
+    return;
   };
 
   return (
-    <div className="w-full bg-secondary p-3 rounded-2xl shadow hover:shadow-md transition-all relative pointer-events-none hover:bg-signature/10 hover:border-1 hover:border-solid">
+    <div className="mt-2 w-full bg-white rounded-2xl hover:shadow-md transition-all relative pointer-events-none">
       <Favorite
         product={product}
-        className="absolute top-5 right-5 z-20 pointer-events-auto "
+        className="absolute top-3 right-3 z-20 pointer-events-auto"
       />
       <Link href={`/products/${id}`} className="block pointer-events-auto" onClick={handleProductClick}>
-        <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-white ">
+        <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-gray-200">
           {product_image.length > 0 ? (
             <Carousel opts={{ loop: true }} autoplay={true}>
               <CarouselContent>
@@ -81,45 +77,44 @@ export const ProductCard = ({ product }: { product: Product }) => {
                     <MyImage
                       src={image}
                       alt={name || "Product image"}
-                      width={150}
-                      height={150}
-                      className="object-contain z h-36 mx-auto"
+                      width={200}
+                      height={200}
+                      className="object-contain h-full w-full"
                     />
                   </CarouselItem>
                 ))}
               </CarouselContent>
             </Carousel>
           ) : (
-            <div className="flex items-center justify-center h-36 text-sm text-muted-foreground">
-              No image
+            <div className="flex items-center justify-center h-full text-sm text-gray-500">
+              Image not available
             </div>
           )}
         </div>
 
-        {name && (
-          <h3 className="text-center text-sm font-semibold mt-3 truncate">
-            {name}
-          </h3>
-        )}
-        {selling_price && 
-        (
-          <div className="flex justify-center items-center gap-2 mt-1 text-xs">
-            {selling_price && (
-              <span className="text-red-600 font-bold">PKR {selling_price}</span>
-            )}
-          </div>
-        )}
+        <div className="pt-3">
+          {name && (
+            <h3 className="text-xs font-normal mb-1 text-black text-center truncate">
+              {name}
+            </h3>
+          )}
+          {selling_price && (
+            <div className="flex justify-center items-center">
+              <span className="text-red-600 font-normal text-xs">PKR {selling_price}</span>
+            </div>
+          )}
+        </div>
       </Link>
+      
       <div className="pointer-events-auto">
-      <Button
-  onClick={handleAddToCart}
-  variant="link"
-  className="flex items-center gap-1 mx-auto text-xs font-semibold mt-0 text-primary"
->
-  <ShoppingCart size={16} />
-  ADD TO CART
-</Button>
-
+          <Button
+            onClick={handleAddToCart}
+            variant="outline"
+            className="flex items-center w-full text-xs font-normal border-none text-black hover:border-b-2 hover:border-black hover:text-black transition-colors shadow-none underline"
+          >
+            <ShoppingCart size={16} />
+            ADD TO CART 
+          </Button>
       </div>
     </div>
   );
