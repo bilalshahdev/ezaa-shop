@@ -4,11 +4,9 @@ import {
   filterProducts,
   getCategories,
   getPopularProducts,
-  getProduct,
   getProductDetailById,
   getSubCategories,
   getUserCartInfo,
-  getProductPublic,
   getProductDetailNo,
   getCategoriesPublic,
   getSubCategoriesByIdPublic,
@@ -106,8 +104,8 @@ export const useAddReview = () => {
 //   });
   export const useProduct = (productId: number, userId?: number) =>
     useQuery({
-      queryKey: ["product", productId, userId],
-      queryFn: userId && userId !== -1 ? () => getProduct(productId, userId) : () => getProductDetailNo(productId),
+      queryKey: ["product", productId],
+      queryFn: () => getProductDetailNo(productId),
       enabled: !!productId,
     });
 
@@ -143,18 +141,12 @@ export const useFilterProducts = () => {
   });
 };
 
-// Add a public product fetcher (no userId)
-export const useProductPublic = (productId: number) =>
-  useQuery({
-    queryKey: ["productPublic", productId],
-    queryFn: () => getProductPublic(productId),
-    enabled: !!productId,
-  });
+// Removed: useProductPublic - now using useProduct with getProductDetailNo for all users
 
 // Get products by subcategory
 export const useProductsBySubCategory = (subCategoryId: number, userId?: number) =>
   useQuery({
-    queryKey: ["productsBySubCategory", subCategoryId, userId],
-    queryFn: userId && userId !== -1 ? () => getProduct(subCategoryId, userId) : () => getProductsBySubCategoryPublic(subCategoryId),
+    queryKey: ["productsBySubCategory", subCategoryId],
+    queryFn: () => getProductsBySubCategoryPublic(subCategoryId),
     enabled: !!subCategoryId,
   });

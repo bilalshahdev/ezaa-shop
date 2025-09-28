@@ -71,11 +71,7 @@ export const addReview = (userId: number, reviewData: ReviewData) =>
     api.post(`/review/${userId}`, reviewData).then((res) => res.data)
   );
 
-// Get product with user context
-export const getProduct = (productId: number, userId: number) =>
-  asyncHandler(() =>
-    api.get(`/product/${productId}/${userId}`).then((res) => res.data)
-  );
+// Removed: getProduct - now using getProductDetailNo for all users
 
 // Get popular products for user
 export const getPopularProducts = (userId: number) =>
@@ -99,11 +95,7 @@ export const filterProducts = (
       .then((res) => res.data)
   );
 
-// Get product for public (no userId)
-export const getProductPublic = (productId: number) =>
-  asyncHandler(() =>
-    api.get(`/productNo/${productId}`).then((res) => res.data)
-  );
+// Removed: getProductPublic - now using getProductDetailNo for all users
 
 // Get product detail for public (no userId) - new endpoint
 export const getProductDetailNo = (productId: number) =>
