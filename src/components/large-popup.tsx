@@ -8,7 +8,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useBanners } from "@/hooks/useBanners";
 import { HomeBanner, BannerResponse } from "@/types/banner";
 import MyImage from "./my-image";
-import getImageUrl from "@/utils/getImageUrl";
 
 const LargePopup = () => {
   const { data, isLoading, isError } = useBanners();
@@ -52,10 +51,11 @@ const LargePopup = () => {
             <Skeleton className="w-full h-full rounded-lg" />
           )}
           <MyImage
-            src={getImageUrl(popup.image, true)}
+            src={popup.image}
             alt="Large Popup"
             fill
             className="object-cover"
+            isBanner={true}
             onLoad={() => setImageLoaded(true)}
             style={{ display: imageLoaded ? 'block' : 'none' }}
           />

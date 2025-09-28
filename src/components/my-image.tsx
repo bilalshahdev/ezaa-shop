@@ -2,7 +2,7 @@
 
 import { baseUrl } from "@/config/constants";
 import { cn } from "@/lib/utils";
-import getImageUrl from "@/utils/getImageUrl";
+import getImageUrl, { customImageLoader } from "@/utils/getImageUrl";
 import Image, { ImageProps } from "next/image";
 import { useState } from "react";
 
@@ -11,16 +11,18 @@ interface MyImageProps extends Omit<ImageProps, "src"> {
   alt: string;
   className?: string;
   hasBaseUrl?: boolean;
+  isBanner?: boolean;
 }
 const MyImage = ({
   src,
   alt,
   className,
   hasBaseUrl = true,
+  isBanner = false,
   ...rest
 }: MyImageProps) => {
   const [imageError, setImageError] = useState(false);
-  const imgSrc = hasBaseUrl ? getImageUrl(src) : src;
+  const imgSrc = hasBaseUrl ? getImageUrl(src, isBanner) : src;
   
   if (imageError) {
     return (
@@ -36,6 +38,7 @@ const MyImage = ({
       alt={alt} 
       className={cn("object-cover", className)} 
       onError={() => setImageError(true)}
+      unoptimized
       {...rest} 
     />
   );

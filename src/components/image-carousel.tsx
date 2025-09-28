@@ -8,7 +8,7 @@ import {
 import { cn } from "@/lib/utils";
 import { PhotoProvider, PhotoView } from "react-photo-view";
 import MyImage from "./my-image";
-import getImageUrl from "@/utils/getImageUrl";
+import getImageUrl, { customImageLoader } from "@/utils/getImageUrl";
 
 interface Image {
   id?: number;

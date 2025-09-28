@@ -8,7 +8,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useBanners } from "@/hooks/useBanners";
 import { HomeBanner, BannerResponse } from "@/types/banner";
 import MyImage from "./my-image";
-import getImageUrl from "@/utils/getImageUrl";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Banner from "../../public/images/banner.png";
@@ -80,12 +79,13 @@ const Hero = () => {
                   />
                 ) : (
                   <MyImage
-                    src={getImageUrl(banner.image, true)}
+                    src={banner.image}
                     alt={`Banner ${banner.id}`}
                     fill
                     className="object-cover object-center transition-all duration-700 scale-100 group-hover:scale-105"
                     sizes="100vw"
                     priority
+                    isBanner={true}
                     style={{
                       opacity: activeIdx === idx ? 1 : 0.5,
                       transition: 'opacity 0.7s',

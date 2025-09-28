@@ -116,7 +116,7 @@ const Categories = () => {
           {categories.data.categories.map((category: Category) => (
             <CarouselItem
               key={category.id}
-              className="basis-auto w-32"
+              className="basis-auto w-42"
             >
               <CategoryCard
                 category={category}
@@ -156,9 +156,9 @@ const CategoriesSkeleton = () => {
         {Array.from({ length: 8 }).map((_, index) => (
           <div
             key={index}
-            className="flex flex-col items-center gap-2 rounded-xl overflow-hidden p-3 bg-muted/50 w-32 shrink-0"
+            className="flex flex-col items-center gap-2 rounded-xl overflow-hidden p-3 bg-muted/50 w-40 shrink-0"
           >
-            <Skeleton className="w-full h-20 rounded-md" />
+            <Skeleton className="w-full h-24 rounded-md" />
             <Skeleton className="w-3/4 h-3" />
           </div>
         ))}

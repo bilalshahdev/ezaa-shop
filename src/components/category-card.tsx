@@ -22,8 +22,8 @@ const CategoryCard = ({ category, isSelected = false, onClick, className = "" }:
         <MyImage
           src={category.image}
           alt={category.name}
-          width={100}
-          height={100}
+          width={160}
+          height={160}
           className="w-full h-full object-cover transition-transform hover:scale-105 bg-gray-100"
         />
       </div>

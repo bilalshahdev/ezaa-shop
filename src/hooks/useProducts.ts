@@ -37,7 +37,8 @@ export const useSubCategories = (categoryId: number, userId?: number) =>
 export const useAllSubCategories = (userId?: number) =>
   useQuery({
     queryKey: ["allSubcategories", userId],
-    queryFn: userId && userId !== -1 ? () => getSubCategories(0) : getSubCategoriesPublic,
+    queryFn: getSubCategoriesPublic, // Always use public endpoint for all subcategories
+    enabled: false, // Disable by default to prevent automatic calls
   });
 
 // Get product detail by detail ID
